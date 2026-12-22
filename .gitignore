@@ -1,0 +1,13 @@
+node_modules/
+dist/
+web/dist/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.tmpcheck/
+*.png

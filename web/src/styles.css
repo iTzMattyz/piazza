@@ -1,0 +1,1123 @@
+/* The chrome is the table the board sits on: baize green, brass, printed paper.
+   Brass is spent on exactly one thing — whose turn it is. */
+:root {
+  --felt: #16332a;
+  --felt-lit: #1e4437;
+  --rail: #0f241d;
+  --brass: #d2a24c;
+  --paper: #f4efe1;
+  --ink: #191712;
+  --chalk: #dfe8e2;
+  --chalk-dim: #93a89e;
+  --loss: #e0685c;
+  --gain: #7cc47f;
+  --line: #ffffff1a;
+  /* Panels float on the table rather than framing it, so they are a scrim over
+     the felt, not a surface of their own. */
+  --panel: #08181262;
+  --rail-w: 16rem;
+  --bar-h: 2.9rem;
+
+  --btn-bg: var(--paper);
+  --btn-ink: var(--ink);
+
+  --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --sans: ui-sans-serif, 'Segoe UI', system-ui, sans-serif;
+
+  color-scheme: dark;
+  font-family: var(--sans);
+  color: var(--chalk);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(120% 100% at 50% 0%, var(--felt-lit), var(--felt) 60%);
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--btn-ink);
+  background: var(--btn-bg);
+  border: 0;
+  border-radius: 5px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #fff; }
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+button.ghost {
+  background: transparent;
+  color: var(--chalk);
+  border: 1px solid var(--line);
+}
+button.ghost:hover:not(:disabled) { background: #ffffff12; }
+button.primary { background: var(--brass); }
+
+input, select {
+  font: inherit;
+  color: var(--chalk);
+  background: var(--rail);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.5rem 0.6rem;
+}
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; }
+
+/* ---------- entry screen ---------- */
+
+.entry {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 1.5rem;
+  width: min(30rem, 92vw);
+  margin: 0 auto;
+}
+.entry h1 {
+  font-size: 3.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--paper);
+}
+.entry p { color: var(--chalk-dim); margin: -0.75rem 0 0; }
+.entry .field { display: grid; gap: 0.35rem; }
+.entry label { font-size: 0.85rem; color: var(--chalk-dim); }
+.entry .row { display: flex; gap: 0.5rem; }
+.entry .row > :first-child { flex: 1; }
+.entry hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; }
+
+/* ---------- room screen ---------- */
+
+.room {
+  width: min(58rem, 94vw);
+  margin: 0 auto;
+  padding: 2.5rem 0;
+  display: grid;
+  gap: 1.25rem;
+}
+.room-head { display: flex; align-items: baseline; gap: 1rem; }
+.room-head h2 { font-size: 2rem; color: var(--paper); }
+.room-head .code {
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--brass);
+}
+.room-cols { display: grid; grid-template-columns: 1fr 21rem; gap: 1.25rem; align-items: start; }
+.room-cols > .card:last-child { max-height: min(38rem, 78vh); overflow-y: auto; }
+.card {
+  background: var(--felt-lit);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+.card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--paper); }
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.seat-row:first-of-type { border-top: 0; }
+.seat-row .name { font-family: var(--serif); font-size: 1.05rem; }
+.seat-row .tag { margin-left: auto; font-size: 0.8rem; color: var(--chalk-dim); }
+.dot { width: 0.9rem; height: 0.9rem; border-radius: 50%; flex: none; }
+
+.picker { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.swatch {
+  width: 1.6rem; height: 1.6rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.swatch[aria-pressed='true'] { border-color: var(--paper); }
+.swatch:disabled { opacity: 0.25; cursor: not-allowed; }
+.piece {
+  background: transparent;
+  color: var(--chalk);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.4rem 0.3rem 0.3rem;
+  width: 4.2rem;
+  display: grid;
+  gap: 0.1rem;
+  justify-items: center;
+}
+.piece-glyph { font-size: 1.6rem; line-height: 1; }
+.piece-label { font-size: 0.68rem; color: var(--chalk-dim); }
+.piece[aria-pressed='true'] .piece-label { color: var(--ink); }
+.piece[aria-pressed='true'] { background: var(--brass); color: var(--ink); border-color: var(--brass); }
+
+.rule-group { margin-top: 0.9rem; }
+.rule-group:first-of-type { margin-top: 0.2rem; }
+/* A subhead, not an eyebrow. The board's own printing shouts in capitals —
+   tile names, title deeds, the top of a Surprise card — because that is how a
+   board is printed. The interface labelling itself is not printing, so it
+   speaks in a normal voice. */
+.rule-group h4 {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--paper);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+.setting {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  font-size: 0.9rem;
+}
+.setting label { flex: 1; color: var(--chalk-dim); display: grid; gap: 0.15rem; }
+/* The hint is what stops a table arguing about what a rule actually does. */
+.setting label em {
+  font-style: normal;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: #7d9188;
+}
+.setting input[type='number'] { width: 5.5rem; text-align: right; flex: none; }
+.setting input[type='checkbox'] { width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; flex: none; }
+.setting.readonly { opacity: 0.6; }
+
+/* ---------- game layout ---------- */
+
+/* The table is the page.
+   The board is a layer behind everything, running to all four edges, and the
+   rails float on top of it. The two rails are deliberately the same width: what
+   is left between them is then already centred on the screen, so the board sits
+   in the middle of the free space without the camera having to know the rails
+   are there. */
+.game { height: 100vh; overflow: hidden; }
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+/* One lamp over the table. The same falloff is on the felt behind the flat
+   board and over the 3D canvas, so the page and the scene are lit together
+   instead of the canvas looking pasted onto a flat background. */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(128% 88% at 50% 36%, transparent 38%, #020906aa 100%);
+}
+
+.rail {
+  position: fixed;
+  top: calc(var(--bar-h) + 0.55rem);
+  bottom: 0.7rem;
+  width: var(--rail-w);
+  z-index: 10;
+  /* A column, not a grid: the rails hold different numbers of panels — three
+     players and a chat on one side, two panels on the other — so which row
+     stretches cannot be written as a template. The rail has a fixed width, so
+     the text input that used to force it wider has nothing to push against. */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff2e transparent;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.rail-left { left: 0.7rem; }
+.rail-right { right: 0.7rem; }
+.rail > * { flex: none; min-width: 0; }
+/* Talk and the log take the leftover height and scroll inside themselves. They
+   are the two panels you scroll, and the two that used to leave a bank of empty
+   table underneath them. */
+.rail > .chat, .rail > .log { flex: 1 1 7rem; min-height: 0; }
+.game.hide-left .rail-left { transform: translateX(calc(-100% - 1rem)); opacity: 0; }
+.game.hide-right .rail-right { transform: translateX(calc(100% + 1rem)); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .rail { transition: none; } }
+
+/* The tab that clears the table. It stays put when its rail slides away, so
+   there is always something to bring it back with. */
+.rail-tab {
+  position: fixed;
+  top: 50%;
+  z-index: 20;
+  transform: translateY(-50%);
+  padding: 1.5rem 0.25rem;
+  min-width: 0;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--chalk-dim);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  backdrop-filter: blur(10px);
+}
+.rail-tab:hover:not(:disabled) { color: var(--paper); background: #0b1a15aa; }
+.tab-left { left: 0.1rem; }
+.tab-right { right: 0.1rem; }
+
+/* ---------- the bar across the top ---------- */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--bar-h);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.8rem;
+  background: linear-gradient(#03100be0, #03100b00);
+  pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+.topbar .spacer { flex: 1; pointer-events: none; }
+.topbar .board-name {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--paper);
+}
+/* Not brass. Brass is spent on whose turn it is and on nothing else. */
+.topbar .code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  color: var(--chalk-dim);
+}
+
+/* ---------- player cards ---------- */
+
+/* Everything in a rail is the same kind of object: a panel resting on the
+   table. They differ by what they hold, not by having a different surface. */
+.player, .log, .chat, .rail > .card {
+  background: var(--panel);
+  backdrop-filter: blur(13px) saturate(1.08);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 0.7rem 1.6rem #00000059, inset 0 1px 0 #ffffff0f;
+}
+
+.player {
+  position: relative;
+  border-left: 4px solid var(--seat, var(--line));
+  padding: 0.55rem 0.7rem;
+  display: grid;
+  gap: 0.1rem;
+}
+/* The one brass thing on the page. */
+.player.is-turn {
+  background: #1d4636b8;
+  box-shadow: 0 0 0 1px var(--brass), 0 0.7rem 1.6rem #00000059;
+}
+.player.is-out { opacity: 0.4; }
+.player .who {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: none; border: 0; padding: 0; margin: 0;
+  color: inherit; font: inherit; text-align: left; width: 100%; cursor: pointer;
+}
+.player .who:hover .name { text-decoration: underline; }
+.player .who .caret { margin-left: auto; color: var(--chalk-dim); font-size: 0.8rem; }
+.player-deeds { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.35rem; }
+.player-deeds .dim { font-size: 0.8rem; color: var(--chalk-dim); }
+.offer.other .offer-head { color: var(--chalk); }
+.player .who .name { font-family: var(--serif); font-size: 1.05rem; }
+.player .who .tok { font-size: 1.1rem; }
+/* Money is printed on the board, so it is set in the board's face. */
+.player .cash {
+  font-family: var(--serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.42rem;
+  line-height: 1.15;
+  color: var(--paper);
+}
+.player .cash.negative { color: #ff7a6e; }
+.player .meta { font-size: 0.78rem; color: var(--chalk-dim); min-height: 1.1em; }
+.player .piece-name { font-size: 0.78rem; color: var(--chalk-dim); }
+
+.floater {
+  position: absolute;
+  right: 0.7rem;
+  top: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  pointer-events: none;
+  animation: float-off 1.2s ease-out forwards;
+}
+.floater.up { color: var(--gain); }
+.floater.down { color: var(--loss); }
+@keyframes float-off {
+  from { opacity: 0; transform: translateY(0.4rem); }
+  20%  { opacity: 1; }
+  to   { opacity: 0; transform: translateY(-1.6rem); }
+}
+
+/* ---------- log ---------- */
+
+.log {
+  padding: 0.65rem 0.75rem 0.4rem;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 11rem;
+}
+.log h3 { font-size: 1rem; color: var(--paper); margin-bottom: 0.5rem; }
+/* The whole history lives here and scrolls on its own, so scrolling back
+   through it never moves the deeds panel above it. */
+.log ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.4rem 0.3rem 0;
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.log li { font-size: 0.8rem; line-height: 1.35; color: var(--chalk-dim); }
+.log li:first-child { color: var(--chalk); }
+
+/* ---------- the board ---------- */
+
+/* The flat board keeps its square and sits between the rails. */
+.board-wrap {
+  position: absolute;
+  inset: var(--bar-h) calc(var(--rail-w) + 1.4rem) 0.8rem;
+  display: grid;
+  place-items: center;
+}
+/* Everything inside the board is sized in cqw — 1% of the board's own width.
+   These used to be vw, which is the wrong axis: the board is capped by viewport
+   HEIGHT, so on any normal 16:9 screen the type clamped to its 8px floor inside
+   a ~96px tile. Each clamp keeps a max as well, so a browser without container
+   queries degrades to sane type instead of enormous type. */
+.board {
+  container-type: size;
+  position: relative;
+  display: grid;
+  /* minmax(0, ...), not a bare 1fr: a track's automatic minimum is its content,
+     so a long name could in principle push its row past the square the
+     `aspect-ratio` asks for. Measured here it never does — `overflow: hidden`
+     on the tile already floors the minimum at zero — but the tiles staying
+     exactly square is what makes the quarter-turn below safe, so it is worth
+     saying out loud rather than resting on a second rule's side effect. */
+  grid-template: repeat(11, minmax(0, 1fr)) / repeat(11, minmax(0, 1fr));
+  aspect-ratio: 1;
+  /* Square, and fitted to whichever of the two axes runs out first: the width
+     between the rails, or the height under the top bar. */
+  width: min(100%, calc(100dvh - var(--bar-h) - 1.8rem));
+  /* A board lying on a table, not a panel printed on one. */
+  box-shadow: 0 1.4rem 3rem #00000073, 0 0.2rem 0.5rem #0000004d;
+  background: var(--board-bg, #cde6d0);
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 0 1.5rem 3rem #0006;
+}
+
+.tile {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid #0003;
+  border-radius: 0;
+  margin: 0;
+  color: var(--ink);
+  overflow: hidden;
+  display: flex;
+  padding: 2px;
+}
+.tile .body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  width: 100%;
+  text-align: center;
+}
+/* A condensed face, the way a real board is printed. Measured on a 887px board:
+   it fits 11.4px where the UI sans only fit 9.5px, because half the names
+   ("Montanini", "Stalloreggi", "Salimbeni") sit at exactly 100% of the tile's
+   width — the ceiling here is horizontal, so a narrower face is the only way to
+   buy size. Raise the multiplier past this and those names start breaking. */
+.tile .label {
+  font-family: 'Arial Narrow', 'Liberation Sans Narrow', var(--sans);
+  font-stretch: condensed;
+  /* The floor and the line height are what decide whether a three-line name
+     ("Via dei Montanini") still fits its tile once the board gets small.
+     Measured across board widths: at 480px these three values take the tiles
+     whose text overflows from 19 down to 1, and an overflowing name on a side
+     column is precisely what reads as a name chopped off at the ends. */
+  font-size: clamp(6px, 1.3cqw, 16px);
+  line-height: 1.03;
+  letter-spacing: 0;
+  /* A very long word is wider than its own tile at any readable size, so it
+     breaks rather than spilling. Hyphenating it instead needs a third line the
+     tile does not have. */
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.tile .cost {
+  font-family: 'Arial Narrow', 'Liberation Sans Narrow', var(--sans);
+  font-size: clamp(7px, 1.45cqw, 18px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.tile .glyph { font-size: clamp(11px, 2.5cqw, 30px); line-height: 1; }
+.tile.buyable { cursor: pointer; }
+.tile.buyable:hover { filter: brightness(1.06); }
+.tile.mortgaged { background: #d9d2c0; }
+.tile.mortgaged .body { opacity: 0.55; }
+
+/* Side tiles turn a quarter so their text faces the player on that side.
+   A `transform` does not change the layout box: the name wraps to the tile's
+   width and is then drawn across its height, which is only safe while the two
+   are equal — hence the square tracks above. `writing-mode: vertical-rl` was
+   tried instead, since it survives an oblong tile, and was reverted: it lays
+   vertical text out with per-glyph integer advances, so gaps open up inside
+   words ("PROBA BILITÀ", "TA SSA DI LUSSO"). A rotated box keeps the type
+   spaced the way the font draws it. */
+.tile.edge-bottom .body { transform: none; }
+.tile.edge-left   .body { transform: rotate(90deg); }
+.tile.edge-top    .body { transform: rotate(180deg); }
+.tile.edge-right  .body { transform: rotate(270deg); }
+
+
+.band {
+  position: absolute;
+  background: var(--band);
+  border: 1px solid #0004;
+}
+.edge-bottom > .band { top: 0; left: 0; right: 0; height: 22%; }
+.edge-top    > .band { bottom: 0; left: 0; right: 0; height: 22%; }
+.edge-left   > .band { right: 0; top: 0; bottom: 0; width: 22%; }
+.edge-right  > .band { left: 0; top: 0; bottom: 0; width: 22%; }
+
+/* The body is rotated as a whole, so the space reserved for the colour band is
+   always on the body's own top edge — that edge is what the rotation maps onto
+   the band's physical side. Reserving it per physical side (padding-left/right)
+   is what threw the vertical tiles' names off. */
+.tile.has-band > .body { padding-top: 23%; }   /* the band itself is 22% */
+
+.houses {
+  position: absolute;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.house {
+  width: clamp(4px, 0.95cqw, 11px);
+  aspect-ratio: 1;
+  background: #1c7a3a;
+  border: 1px solid #0e3d1d;
+  border-radius: 1px;
+  box-shadow: 0 1px 1px #0004;
+}
+.hotel {
+  width: clamp(10px, 2.3cqw, 26px);
+  height: clamp(5px, 1.2cqw, 13px);
+  background: #c62828;
+  border: 1px solid #6d1414;
+  border-radius: 1px;
+  box-shadow: 0 1px 1px #0004;
+}
+.edge-bottom > .houses { top: 1px; left: 0; right: 0; justify-content: center; }
+.edge-top    > .houses { bottom: 1px; left: 0; right: 0; justify-content: center; }
+.edge-left   > .houses { right: 1px; top: 0; bottom: 0; flex-direction: column; justify-content: center; }
+.edge-right  > .houses { left: 1px; top: 0; bottom: 0; flex-direction: column; justify-content: center; }
+
+/* A property's owner is named by a stripe in their colour along the inner edge. */
+.owner-stripe { position: absolute; background: var(--seat); }
+.edge-bottom > .owner-stripe { bottom: 0; left: 0; right: 0; height: 5px; }
+.edge-top    > .owner-stripe { top: 0; left: 0; right: 0; height: 5px; }
+.edge-left   > .owner-stripe { left: 0; top: 0; bottom: 0; width: 5px; }
+.edge-right  > .owner-stripe { right: 0; top: 0; bottom: 0; width: 5px; }
+
+/* Jail: the barred cell toward the middle of the board, "just visiting"
+   along the two outer strips, like the printed board. */
+.jail-cell {
+  position: absolute;
+  top: 0; right: 0;
+  width: 64%; height: 64%;
+  background: repeating-linear-gradient(90deg, #0000 0 17%, #1714108c 17% 22%), #f28c28;
+  border-left: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.jail-cell .label { background: #f3efe2e0; padding: 0 2px; border-radius: 2px; }
+.tile .label.visiting {
+  position: absolute;
+  left: 0; right: 0; bottom: 3px;
+  text-align: center;
+  font-size: clamp(5px, 0.95cqw, 12px);
+}
+
+/* ---------- tokens ---------- */
+
+.token-layer { position: absolute; inset: 0; pointer-events: none; }
+.token {
+  position: absolute;
+  width: 3.4%;
+  height: 3.4%;
+  border-radius: 50%;
+  border: 2px solid #0008;
+  background: var(--seat);
+  box-shadow: 0 1px 3px #0007;
+  transition: left 55ms linear, top 55ms linear;
+  display: grid;
+  place-items: center;
+  font-size: clamp(5px, 0.95cqw, 11px);
+  color: #fff;
+  text-shadow: 0 1px 1px #0009;
+}
+@media (prefers-reduced-motion: reduce) {
+  .token { transition: none; }
+}
+
+/* ---------- board centre ---------- */
+
+.centre {
+  grid-row: 2 / 11;
+  grid-column: 2 / 11;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 1rem;
+}
+.centre .title {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 6cqw, 3rem);
+  color: #0e2b20;
+  transform: rotate(-45deg);
+  letter-spacing: 0.02em;
+}
+.dice {
+  --sz: clamp(1.9rem, 7cqw, 3.6rem);
+  display: flex;
+  gap: 1.1rem;
+  justify-content: center;
+  perspective: 44rem;
+}
+/* The slot carries the ground shadow. It must not sit on .die3d itself: a
+   filter (like opacity, mask and clip-path) forces transform-style back to
+   flat, which collapses the whole cube into six faces stacked on one spot. */
+.die-slot {
+  width: var(--sz);
+  height: var(--sz);
+  position: relative;
+}
+.die-slot::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -18%;
+  height: 16%;
+  border-radius: 50%;
+  background: #0006;
+  filter: blur(3px);
+}
+.die3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, #fffdf6, var(--paper) 55%, #e2dac6);
+  border: 1px solid #0004;
+  border-radius: 14%;
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 0.35rem #0000001f;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  padding: 11%;
+  gap: 3%;
+}
+.face .cell { display: grid; place-items: center; }
+/* The pip is sized, not stretched: an empty cell can never collapse a row and
+   drag the neighbouring pips out of the pattern. */
+.pip {
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset 0 -1px 1px #ffffff40;
+}
+/* Each face's own placement on the cube is set inline from web/src/dice.ts,
+   which is the single table the geometry test checks. */
+@media (prefers-reduced-motion: reduce) {
+  .die3d { transition: none; }
+}
+
+.prompt {
+  background: #0e2b20ee;
+  border: 1px solid var(--brass);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  display: grid;
+  gap: 0.6rem;
+  min-width: min(20rem, 60%);
+  justify-items: center;
+}
+.prompt p { margin: 0; color: var(--chalk); font-size: 0.95rem; }
+.prompt .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+.waiting { color: #0e2b20; font-family: var(--serif); font-size: 1.1rem; }
+
+/* ---------- deed card ---------- */
+
+.deed {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #0004;
+  border-radius: 4px;
+  width: 13rem;
+  overflow: hidden;
+  box-shadow: 0 0.6rem 1.5rem #0007;
+}
+.deed .deed-band {
+  background: var(--band, #999);
+  border-bottom: 1px solid #0004;
+  padding: 0.55rem 0.5rem;
+  text-align: center;
+}
+.deed .deed-band h4 {
+  font-family: var(--sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 1px 2px #0007;
+}
+.deed table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.deed td { padding: 0.16rem 0.6rem; }
+.deed td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.deed tr.rule td { border-top: 1px solid #0002; }
+.deed .price { text-align: center; font-weight: 700; padding: 0.4rem; font-size: 0.85rem; }
+
+/* ---------- overlays ----------
+   The stack, bottom to top: the table (0), the rails (10), their tabs (20), the
+   bar across the top (30), anything modal (40), a toast (50), and losing the
+   connection (60). A modal has to cover the bar, or the preferences sit on top
+   of the deed you just opened. */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: #04120c99;
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  z-index: 40;
+  padding: 1rem;
+}
+.sheet {
+  background: var(--felt-lit);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: 0 1rem 3rem #0008;
+  max-height: 90vh;
+  overflow: auto;
+}
+.sheet h3 { font-size: 1.4rem; color: var(--paper); margin-bottom: 0.8rem; }
+
+.card-pop {
+  width: min(24rem, 90vw);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 1.6rem 1.4rem;
+  text-align: center;
+  animation: flip-in 0.4s ease-out;
+}
+.card-pop .deck {
+  font-family: var(--sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: #6b6250;
+}
+.card-pop p { font-family: var(--serif); font-size: 1.2rem; line-height: 1.4; margin: 0.7rem 0 0; }
+@keyframes flip-in {
+  from { opacity: 0; transform: perspective(50rem) rotateX(70deg) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-pop { animation: none; }
+}
+
+/* ---------- auction ---------- */
+
+.auction { width: min(34rem, 94vw); display: grid; gap: 1rem; justify-items: center; }
+.auction .deed { width: 11rem; }
+.auction .high { text-align: center; }
+.auction .high .amount {
+  font-size: 2.4rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--brass);
+  line-height: 1;
+}
+.auction .high .by { color: var(--chalk-dim); font-size: 0.85rem; }
+.clock-row { display: flex; align-items: center; gap: 0.6rem; width: 100%; }
+.clock-row .secs {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  color: var(--chalk-dim);
+  min-width: 2.2rem;
+  text-align: right;
+}
+.clock { flex: 1; height: 4px; background: #ffffff1a; border-radius: 2px; overflow: hidden; }
+.clock i { display: block; height: 100%; background: var(--brass); transition: width 0.2s linear; }
+.bidders { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; font-size: 0.85rem; }
+.bidders span { color: var(--chalk-dim); }
+.bidders span.live { color: var(--chalk); }
+.bidders span.now { color: var(--brass); font-weight: 700; }
+.bidders span.gone { text-decoration: line-through; opacity: 0.5; }
+.bid-row { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; align-items: center; }
+.bid-row input { width: 6rem; text-align: right; }
+
+/* ---------- trade ---------- */
+
+.trade { width: min(52rem, 94vw); }
+.trade-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.trade-side { display: grid; gap: 0.6rem; align-content: start; }
+.trade-side h4 { font-size: 1.05rem; color: var(--paper); }
+.deed-pick { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.chip {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--chalk);
+  border-radius: 4px;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+.chip .swatch-sm { width: 0.55rem; height: 0.9rem; border-radius: 2px; background: var(--band, #888); }
+.chip[aria-pressed='true'] { background: #ffffff1f; border-color: var(--paper); }
+.cash-pick { display: grid; gap: 0.25rem; }
+.cash-pick .val { font-variant-numeric: tabular-nums; color: var(--paper); display: flex; align-items: center; gap: 0.2rem; }
+.cash-pick .val input { width: 7rem; }
+.trade-summary {
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  color: var(--chalk-dim);
+  font-size: 0.9rem;
+}
+.trade-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.8rem; }
+
+/* ---------- holdings + offers ---------- */
+
+.holding {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--line);
+}
+.holding .nm { flex: 1 1 8rem; min-width: 0; }
+.holding button { padding: 0.1rem 0.35rem; font-size: 0.75rem; }
+.holding .swatch-sm { width: 0.4rem; height: 0.9rem; border-radius: 2px; background: var(--band, #888); flex: none; }
+
+.offer { border-top: 1px solid var(--line); padding: 0.5rem 0; font-size: 0.85rem; display: grid; gap: 0.4rem; }
+.offer .actions { display: flex; gap: 0.4rem; }
+
+/* ---------- toast + connection ---------- */
+
+.toast {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--loss);
+  color: #2a0b08;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  z-index: 50;
+  box-shadow: 0 0.5rem 1.5rem #0007;
+}
+.offline {
+  position: fixed;
+  inset: 0;
+  background: #04120ccc;
+  display: grid;
+  place-items: center;
+  z-index: 60;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+/* Too narrow for two rails beside a board: they become sheets over the table,
+   opened one at a time from the tabs. App starts them closed at this width. */
+@media (max-width: 68rem) {
+  :root { --rail-w: min(20rem, 78vw); }
+  .board-wrap { inset: var(--bar-h) 0.6rem 0.6rem; }
+  .rail { background: #04120cdd; border-radius: 10px; padding: 0.5rem; }
+  .room-cols { grid-template-columns: 1fr; }
+  .prompt { min-width: min(20rem, 72vw); }
+}
+
+/* ---------- property info ---------- */
+
+.info { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; align-items: flex-start; max-width: min(34rem, 94vw); }
+.info-side { display: grid; gap: 0.5rem; align-content: start; max-width: 16rem; }
+.info-side h3 { margin: 0; }
+.info-side p { margin: 0; font-size: 0.9rem; line-height: 1.4; }
+.info-side p.dim { color: var(--chalk-dim); font-size: 0.83rem; }
+.info-side button { justify-self: start; margin-top: 0.3rem; }
+.deed tr.now td { background: #ffe9a8; font-weight: 700; }
+
+/* ---------- offers ---------- */
+
+.offer {
+  border-top: 1px solid var(--line);
+  padding: 0.55rem 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.offer:first-of-type { border-top: 0; }
+.offer-head { font-family: var(--serif); font-size: 0.95rem; color: var(--paper); }
+.offer-line { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.4rem; align-items: start; }
+.offer-line .who { font-size: 0.72rem; color: var(--chalk-dim); padding-top: 0.15rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.chip.static { cursor: default; }
+.chip.cash { font-variant-numeric: tabular-nums; color: var(--brass); }
+.nothing { font-size: 0.8rem; color: var(--chalk-dim); font-style: italic; }
+.chip:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+
+.dice.idle { opacity: 0.3; }
+.pay-banner {
+  background: #0e2b20f2;
+  border: 1px solid var(--brass);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  text-align: center;
+  animation: pay-in 0.25s ease-out;
+}
+.pay-banner .amt { color: var(--brass); font-weight: 700; font-variant-numeric: tabular-nums; }
+@keyframes pay-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pay-banner { animation: none; } }
+
+.card-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.card-head h3 { margin: 0; flex: 1; }
+button.sm { padding: 0.25rem 0.5rem; font-size: 0.78rem; }
+.holding .nm { cursor: pointer; }
+.holding .nm:hover { color: var(--paper); text-decoration: underline; }
+
+
+/* ---------- the 3D table ---------- */
+/* The canvas takes the same square the flat board had, so the three-column game
+   layout does not know which board it is holding. The middle of the board is
+   still DOM on top of it: the clock, the banner and the buttons never wanted to
+   be meshes, and they keep their translations and their keyboard focus. */
+/* The 3D table is the exception: it runs under the rails and off every edge,
+   because the wood reaching the corners of the screen is the whole point. */
+.board-wrap-3d { inset: 0; }
+.board-3d {
+  position: absolute;
+  inset: 0;
+  /* The drag that orbits the board starts here, so the canvas must get it. */
+  touch-action: none;
+}
+.board-3d > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Sized to the field in the middle of the board, which is 11.1 of the board's
+   15.5 units across, less a margin so long lines do not run over the tiles. */
+.centre-3d {
+  position: absolute;
+  left: 50%;
+  /* Not 50%: the camera rests slightly nearer the viewer than the board's
+     middle (see REST_Z in scene.ts), which puts the printed field a little
+     below the centre of the screen. */
+  top: 55%;
+  transform: translate(-50%, -50%);
+  width: min(24rem, max(34vw, min(20rem, 76vw)));
+  display: grid;
+  place-content: center;
+  gap: 0.8rem;
+  text-align: center;
+  /* Empty space passes the drag through to the board behind it. */
+  pointer-events: none;
+}
+.centre-3d > * { pointer-events: auto; }
+
+.lang-pick .pref-glyph {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f3efe2;
+  min-width: 1.9rem;
+  padding: 0.3rem 0.3rem;
+}
+
+/* ---------- table talk ---------- */
+
+.chat {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem 0.75rem;
+  min-height: 0;
+}
+.chat h3 { margin: 0; }
+.chat-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  overflow-y: auto;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.chat-lines li { overflow-wrap: anywhere; }
+.chat-lines li.empty { color: var(--chalk-dim); }
+.chat-lines b { margin-right: 0.35rem; }
+.chat-say { display: flex; gap: 0.35rem; }
+.chat-say input { min-width: 0; width: 100%; flex: 1; }
+
+/* ---------- the clock on the board ---------- */
+
+.turn-clock {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: #0e2b20ee;
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+.turn-clock .who { color: var(--chalk-dim); white-space: nowrap; }
+.turn-clock .clock { width: 6rem; }
+.turn-clock .secs { font-variant-numeric: tabular-nums; min-width: 2.2rem; text-align: right; }
+.turn-clock button { flex: none; padding: 0.1rem 0.4rem; font-size: 0.72rem; }
+/* Brass, because running out of time is the turn ending. */
+.turn-clock.urgent { border-color: var(--brass); }
+.turn-clock.urgent .secs { color: var(--brass); font-weight: 700; }
+
+/* ---------- the preferences in the top bar ---------- */
+
+.lang-pick {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.2rem;
+  border-radius: 9px;
+  background: #00000059;
+  border: 1px solid var(--line);
+}
+.lang-pick button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.15rem 0.3rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.55;
+}
+.lang-pick button:hover { opacity: 0.9; }
+.lang-pick button[aria-pressed='true'] { opacity: 1; border-color: var(--line); }
+.lang-pick .flag { display: block; width: 1.5rem; height: 1rem; border-radius: 2px; border: 1px solid #0006; }
+
+.watching {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #00000059;
+  border: 1px solid var(--line);
+  color: var(--chalk-dim);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* ---------- the final screen ---------- */
+
+.over { width: min(24rem, 94vw); display: grid; gap: 0.7rem; justify-items: stretch; }
+.over h3, .over h4 { margin: 0; }
+.over .winner { margin: 0; font-family: var(--serif); font-size: 1.6rem; text-align: center; }
+.over .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+.standings { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.standings li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.standings li.out { opacity: 0.5; }
+.standings .nm { flex: 1; font-weight: 600; }
+.standings .val { font-variant-numeric: tabular-nums; font-family: var(--serif); }
+
+/* ---------- the other way to draw a die ----------
+   Deliberately awful, and only ever shown to the player the joke targets.
+   Kept in one place so it stays obvious and stays easy to delete. */
+
+.die-bad {
+  width: var(--sz);
+  height: var(--sz);
+  display: grid;
+  place-items: center;
+  gap: 0;
+  background: repeating-linear-gradient(38deg, #d8f309 0, #d8f309 12px, #f30993 12px, #f30993 22px);
+  border: 4px dashed #12c9e8;
+  border-radius: 62% 18% 74% 26% / 24% 70% 22% 66%;
+  box-shadow: 9px -7px #ff2e00, -5px 6px #00ff9d;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+  color: #2d0038;
+  animation: wobble 0.9s ease-in-out infinite;
+  overflow: visible;
+}
+.die-bad .digit {
+  font-size: calc(var(--sz) * 0.62);
+  font-weight: 700;
+  line-height: 0.8;
+  text-shadow: 2px 2px 0 #fff, -3px 1px 0 #00e0ff;
+  transform: skew(-14deg) scaleY(1.35);
+}
+.die-bad .pips {
+  position: absolute;
+  bottom: calc(var(--sz) * -0.22);
+  left: 50%;
+  transform: translate(-52%) rotate(4deg);
+  font-size: calc(var(--sz) * 0.3);
+  letter-spacing: -0.12em;
+  color: #ffe600;
+  text-shadow: 1px 1px 0 #000, -1px 0 0 #ff2e00;
+  white-space: nowrap;
+}
+.dice.bad { align-items: flex-end; gap: 2.2rem; }
+.dice.bad .die-slot:last-child .die-bad { scale: 0.78; rotate: 9deg; }
+@keyframes wobble {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50%      { transform: rotate(7deg) translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) { .die-bad { animation: none; } }

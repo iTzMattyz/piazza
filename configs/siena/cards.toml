@@ -1,0 +1,113 @@
+# Surprise
+[[chance]]
+text = "Set off from the start again. Go to GO and collect 200."
+effect = { kind = "move_to", space = "GO" }
+
+[[chance]]
+text = "The square is filling up for the race. Go to Piazza del Campo."
+effect = { kind = "move_to", space = "Piazza del Campo" }
+
+[[chance]]
+text = "You promised to meet a friend in Via Pantaneto. If you pass GO, collect 200."
+effect = { kind = "move_to", space = "Via Pantaneto" }
+
+[[chance]]
+text = "Lunch in Via del Capitano. If you pass GO, collect 200."
+effect = { kind = "move_to", space = "Via del Capitano" }
+
+[[chance]]
+text = "The gates are closing. Go to the nearest one and pay its owner twice the rent."
+effect = { kind = "nearest", group = "rail", multiplier = 2 }
+
+[[chance]]
+text = "You need water. Go to the nearest utility and pay its owner ten times the dice roll."
+effect = { kind = "nearest", group = "utility", multiplier = 10 }
+
+[[chance]]
+text = "You forgot your umbrella. Go back three spaces."
+effect = { kind = "move_rel", spaces = -3 }
+
+[[chance]]
+text = "You parked inside the old walls. Go straight to jail."
+effect = { kind = "jail" }
+
+[[chance]]
+text = "Your cousin is a lawyer. Keep this card to get out of jail."
+effect = { kind = "get_out_free" }
+
+[[chance]]
+text = "You rent your balcony to people watching the race. Collect 150."
+effect = { kind = "money", amount = 150 }
+
+[[chance]]
+text = "The camera at the gate saw you. Pay 30."
+effect = { kind = "money", amount = -30 }
+
+[[chance]]
+text = "Old roofs need new tiles. Pay 25 per house and 100 per hotel."
+effect = { kind = "repairs", per_house = 25, per_hotel = 100 }
+
+[[chance]]
+text = "Your district wins. Dinner is on you: pay each player 40."
+effect = { kind = "pay_each", amount = 40 }
+
+[[chance]]
+text = "You sell a painting you found in the attic. Collect 60."
+effect = { kind = "money", amount = 60 }
+
+# Town Fund
+[[chest]]
+text = "Walk back to where it all began. Go to GO and collect 200."
+effect = { kind = "move_to", space = "GO" }
+
+[[chest]]
+text = "The bank finds a mistake in your favour. Collect 200."
+effect = { kind = "money", amount = 200 }
+
+[[chest]]
+text = "Dentist. Pay 60."
+effect = { kind = "money", amount = -60 }
+
+[[chest]]
+text = "Your olive harvest was a good one. Collect 100."
+effect = { kind = "money", amount = 100 }
+
+[[chest]]
+text = "University fees. Pay 80."
+effect = { kind = "money", amount = -80 }
+
+[[chest]]
+text = "You sing under the wrong window at 3 a.m. Go straight to jail."
+effect = { kind = "jail" }
+
+[[chest]]
+text = "A kind guard owes you a favour. Keep this card to get out of jail."
+effect = { kind = "get_out_free" }
+
+[[chest]]
+text = "It is your name day. Collect 15 from every player."
+effect = { kind = "collect_each", amount = 15 }
+
+[[chest]]
+text = "You win the panforte contest. Collect 25."
+effect = { kind = "money", amount = 25 }
+
+[[chest]]
+text = "An aunt leaves you her savings. Collect 120."
+effect = { kind = "money", amount = 120 }
+
+[[chest]]
+text = "The scooter breaks down again. Pay 45."
+effect = { kind = "money", amount = -45 }
+
+[[chest]]
+text = "The street in front of your buildings is repaved. Pay 40 per house and 115 per hotel."
+effect = { kind = "repairs", per_house = 40, per_hotel = 115 }
+
+[[chest]]
+text = "Tax refund. Collect 30."
+effect = { kind = "money", amount = 30 }
+
+[[chest]]
+text = "You guide a group of tourists for a day. Collect 50."
+effect = { kind = "money", amount = 50 }

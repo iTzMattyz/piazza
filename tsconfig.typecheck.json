@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // tests/board-layout.test.ts imports the web Board.tsx helper.
+    "jsx": "react-jsx",
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2022", "DOM"],
+    "rootDir": "."
+  },
+  "include": ["src", "tests"]
+}

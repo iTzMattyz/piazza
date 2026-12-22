@@ -1,0 +1,38 @@
+# Siena, the shipped board. Copy this folder to make a custom game, then edit freely.
+starting_money = 1500
+go_payout = 200
+go_exact_bonus = 0        # set to 200 for the "double on GO" house rule
+free_parking_pot = false  # true = taxes and fees pile up for whoever lands on Free Parking
+free_parking_seed = 0     # seed money in that pot at the start; needs free_parking_pot
+snake_eyes_bonus = 0      # paid for rolling a double one; 0 turns it off
+build_without_full_set = false  # "free build": houses without holding the whole colour group
+rent_while_in_jail = true # false = a jailed owner collects nothing while inside
+lap_before_buying = false # true = nobody buys until they have been past GO once
+auctions_enabled = true
+double_rent_full_set = true
+even_build_rule = true
+build_before_roll = false # true = anyone may build at the start of a turn, before the dice
+house_supply = 32
+hotel_supply = 12
+jail_fine = 50
+jail_max_turns = 3
+mortgage_rate = 0.5
+unmortgage_interest = 0.1
+min_players = 2
+max_players = 6
+turn_timer_seconds = 90
+auction_timer_seconds = 10   # per bidder; any bid resets it. 0 disables.
+board_title = "Siena"
+currency = "€"
+tokens = ["Horse", "Duck", "Cat", "Penguin", "Ship", "Car"]
+
+[theme_colors]
+brown = "#7a4a2b"
+lightblue = "#8ec9d6"
+pink = "#b8608f"
+orange = "#d9782d"
+red = "#b5322b"
+yellow = "#e6bf3c"
+green = "#4f8a4c"
+darkblue = "#2d4a86"
+board = "#ead9bd"
