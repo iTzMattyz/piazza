@@ -144,6 +144,8 @@ export function Entry({ onEnter }: { onEnter: (code: string, name: string) => vo
                   disabled={!name.trim() || !code}>{t('Join')}</button>
         </div>
       </div>
+
+      <a className="privacy-link" href={`https://mjp-three.vercel.app${getLang() === 'en' ? '/en' : ''}/privacy/`}>Privacy</a>
     </div>
   );
 }

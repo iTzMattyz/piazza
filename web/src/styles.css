@@ -90,6 +90,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .entry label { font-size: 0.85rem; color: var(--chalk-dim); }
 .entry .row { display: flex; gap: 0.5rem; }
 .entry .row > :first-child { flex: 1; }
+.entry .privacy-link { justify-self: start; font-size: 0.85rem; color: var(--chalk-dim); }
 .entry hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; }
 
 /* ---------- room screen ---------- */
