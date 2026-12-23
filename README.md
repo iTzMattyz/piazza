@@ -1,51 +1,43 @@
 # Piazza
 
-A self-hosted, multiplayer property-trading board game in the browser, set in Siena. One Node process, one port. The board, the
-rules and the cards all come from editable TOML files, so a custom game is a
-new folder rather than a code change.
+A multiplayer board game about buying and building in the streets of Siena. You
+play in the browser, against two bots or with friends.
+
+Play it here: [piazza-vrk5.onrender.com](https://piazza-vrk5.onrender.com/). It is on
+a free server, so the first load can take a minute.
 
 ![A game in progress on the 3D table](docs/screenshot.jpg)
 
-## Features
+The rules include auctions, jail, mortgages, even building, trades, debt and
+bankruptcy. The host can change house rules and timers in the lobby.
 
-- Play at once against two bots, or create a room and share the link
-- Real-time multiplayer over WebSockets
-- 3D board on a wooden table (three.js), with a flat board fallback
-- Full rules: auctions, jail, mortgages, even building, trades, debt and bankruptcy
-- Board, rules and cards defined in TOML — ships with `siena`
-- Per-room house rules and turn/auction timers set by the host in the lobby
-- Synthesised sound, no audio assets
-- Pure, seeded rules engine, 289 tests in all
+The board, the rules and the cards are in text files, so you can make your own
+version without touching the code.
 
 ## Running it
 
-Requires Node.js 20.19+ or 22.12+.
+You need Node.js 20.19+ or 22.12+.
 
     npm ci
     npm run build
     PORT=8080 npm start
 
-Open `http://your-server:8080`, create a room, and share the link. Put it behind
-a reverse proxy if you want TLS; nothing in the app requires one.
+Open `http://your-server:8080`, create a room and share the link. If you want
+HTTPS, put it behind a reverse proxy.
 
-Development, two terminals:
+For development, use two terminals:
 
     npm run dev     # API and WebSocket on 8080
     npx vite        # client on 5173, proxying to 8080
 
 ## The board
 
-The board fills the page: a wooden table, metal pieces, houses that go up and
-dice that are thrown, with the players, the deeds and the log floating over it
-on panels you can slide out of the way.
+The players, the deeds and the log are on panels over the 3D table, and you can
+slide them out of the way. The `3D` button at the top right switches to a flat
+board, which is also what you get if your browser has no WebGL. The speaker next to
+it turns on the sound, which is generated in the browser.
 
-The button marked `3D` in the top-right corner switches to the flat board, which
-is also what a browser without WebGL gets. The speaker beside it turns on the
-sound, which is synthesised rather than shipped — there are no audio files to
-download.
-
-Both are local tastes, kept in the browser. Nobody else at the table sees your
-choice, and neither does the server.
+Both settings are saved in your browser and don't affect the other players.
 
 ## Making a custom game
 
@@ -54,35 +46,37 @@ choice, and neither does the server.
 Edit the three files, restart the server, and pick `mygame` when you create a
 room.
 
-- `rules.toml` — starting money, GO payout, auctions, jail, mortgage rates,
+- `rules.toml`: starting money, GO payout, auctions, jail, mortgage rates,
   build rules, turn and auction timers, board title, currency, pieces, colours.
-  The host can override many of these per room from the lobby.
-- `board.toml` — exactly 40 spaces in board order, starting at GO. Types are
+  The host can change many of these for a single room from the lobby.
+- `board.toml`: exactly 40 spaces in board order, starting at GO. Types are
   `go`, `property`, `rail`, `utility`, `tax`, `chance`, `chest`, `jail`,
   `gotojail`, `freeparking`. Property rents are
   `[base, 1 house, 2, 3, 4, hotel]`.
-- `cards.toml` — the two decks, `chance` (Surprise) and `chest` (Town Fund). Each card is a `text` and an
-  `effect`: `money`, `pay_each`, `collect_each`, `move_to`, `move_rel`,
-  `nearest`, `jail`, `get_out_free`, `repairs`.
+- `cards.toml`: the two decks, `chance` (Surprise) and `chest` (Town Fund). Each
+  card has a `text` and an `effect`: `money`, `pay_each`, `collect_each`,
+  `move_to`, `move_rel`, `nearest`, `jail`, `get_out_free`, `repairs`.
 
-Configs are validated at startup. A bad file stops the server with the file,
-the field and what it expected — never a crash mid-game.
+The files are checked when the server starts. If something is wrong, it stops and
+tells you the file, the field and what it expected.
 
-See `docs/OPERATIONS.md` for the full config reference and deployment to
-another machine, and `docs/PROGRESS.md` for what is built and what is next.
+The full config reference and the deployment notes are in `docs/OPERATIONS.md`.
+`docs/PROGRESS.md` lists what is done and what comes next.
 
-## Testing
+## Tests
 
     npm test
 
-Tests cover the rules engine, config loading and the server. The engine is pure
-and seeded, so every test is deterministic.
+There are 289 tests, covering the rules, the config files and the server. The game
+engine uses a seeded random generator, so they give the same result every time.
 
-## What it does not do
+## Limits
 
-No accounts. It fits a phone screen, but the text on the board is small there.
-Bots buy, bid, build and answer trades, but never offer one. Games live in memory,
-so restarting the server ends games in progress. The board is fixed at 40 spaces.
+- There are no accounts.
+- It works on a phone, but the text on the board is small.
+- Bots buy, bid, build and answer trades, but never offer one.
+- Games are kept in memory, so restarting the server ends them.
+- The board always has 40 spaces.
 
 ## Disclaimer
 
